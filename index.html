@@ -692,7 +692,7 @@
   <div class="pill" id="clockPill" style="display:none"></div>
 </div>
 <div id="banner"></div>
-<div class="hint" id="hint">先投錢進分；◀ ▶ 轉炮台，發射按一下一發</div>
+<div class="hint" id="hint">先投錢進分；◀ ▶ 轉炮台，發射壓著連發；點大魚／特殊目標切換鎖定</div>
 <div class="bar">
   <div class="deckTop">
     <div class="balanceCol">
@@ -1037,7 +1037,8 @@ const state = {
 const cannonVal = () => CANNONS[state.cannonIdx];
 let fishes=[], bullets=[], nets=[], particles=[], texts=[], coins=[], dying=[], bolts=[], bubbles=[], plankton=[];
 let turnBtnDir=0, turnKeyDir=0;   // 按住 ◀ ▶ / 方向鍵的轉向輸入（-1 左、1 右）
-const fireHeld=new Set();         // 發射鍵按壓來源（pointer/touch/mouse/空白鍵），只用來去重同一次按壓與按鈕亮燈，按住不連發
+const fireHeld=new Set();         // 發射鍵按壓來源（pointer/touch/mouse/空白鍵）：去重同一次按壓、按鈕亮燈，壓著就連發、放開停止（Black 2026-12-23）
+let holdFireNextTry=0;            // 長按連發被擋（沒目標／分數不足）時的重試節流，避免每幀狂試
 let spawnTimer=0, schoolTimer=1.2;
 const rand=(a,b)=>a+Math.random()*(b-a);
 const randi=(a,b)=>Math.floor(rand(a,b+1));
@@ -4363,6 +4364,40 @@ function switchLockTarget(){
   coinBell(PENTA[5+((i+1)%LOCK_CATALOG.length)],0,0.05);
   return state.lockTarget;
 }
+/* 點選切換鎖定（Black 2026-12-23）：直接點場上的特殊目標或 ×100 以上鯨魚／大魚，
+   就把鎖定切到那一隻（沒開鎖定也自動開）。只認 isLockable（×100 以上＋特殊目標），
+   小魚點了不鎖。lockWant 同步成該種類：那隻消失後照舊預鎖同種等下一隻，
+   等待期間不發射（lockGateBlocked 把關）。 */
+function selectLockTarget(f){
+  if(!f||!isLockable(f)) return false;
+  state.lockMode=true;
+  const b=document.getElementById('lockBtn');
+  if(b){ b.classList.add('on'); b.setAttribute('aria-pressed','true'); }
+  state.lockWant=lockKindOf(f);
+  state.lockTarget=f;
+  updateLockHud();
+  const cell=document.getElementById('lockCell');
+  if(cell&&cell.animate) cell.animate(
+    [{transform:'scale(.9)'},{transform:'scale(1.12)',offset:.55},{transform:'scale(1)'}],
+    {duration:300,easing:'ease-out'});
+  coinBell(PENTA[6],0,0.05);
+  return true;
+}
+/* 點選判定：照魚身橢圓（hitEllipse，跟命中判定同一形狀）再外擴一圈觸控容錯，
+   重疊時選正規化距離最小（點得最準）的那隻。 */
+function lockableAtPoint(x,y){
+  let best=null,bestD=Infinity;
+  for(const f of fishes){
+    if(!isLockable(f)) continue;
+    const e=hitEllipse(f), pad=16*SCALE;
+    const a=e.a+pad, bb=e.b+pad;
+    const dx=x-f.x, dy=y-f.y;
+    const u=dx*e.cos+dy*e.sin, v=-dx*e.sin+dy*e.cos;
+    const d=(u*u)/(a*a)+(v*v)/(bb*bb);
+    if(d<=1&&d<bestD){ bestD=d; best=f; }
+  }
+  return best;
+}
 /* 鎖定圖片格更新：LOCK 按鈕旁邊一格只顯示目標圖片、不顯示字。
    等進場＝半透明虛線框；冒頭瞄準中＝虛線金框；已鎖上＝實線金框發光；
    等下一隻大魚＝金色準星；未鎖定＝暗準星。只在狀態變化時寫 DOM。 */
@@ -4559,12 +4594,20 @@ function update(dt){
   const turnDir=turnBtnDir||turnKeyDir;
   if(turnDir) rotateCannon(turnDir*1.55*dt);
   updateLock();
-  // 自動連發只認連發開關（可與鎖定同時開；鎖定無目標時不浪費炮）。
-  // 發射鍵按住不連發：按一下打一發，在 pressFire 處理。
+  // 連發兩路共用同一射速迴圈、互不衝突（Black 2026-12-23）：
+  // 連發開關開著就一直打；發射鍵壓著也連發、放開（fireHeld 空）就停。
+  // 兩路同時開也只照 0.14 秒一發，不會疊成雙倍射速。
   state.firing=fireHeld.size>0;
-  if(state.autoFire && !state.caishen && !state.armedOctopus && performance.now()/1000-state.lastShotAt>=0.14){   // 連發射速；章魚爆彈繞場期間連發暫停（不能自動射、不能自動引爆），引爆後自動恢復
-    // 鎖定目標還沒露頭時 shoot 會擋下（不扣分），連發就等著，不關閉、不浪費炮
-    if(!shoot() && state.balance<cannonVal() && !lockGateBlocked()) setAutoFire(false);
+  const nowSec=performance.now()/1000;
+  if((state.autoFire||fireHeld.size>0) && !state.caishen && !state.armedOctopus
+     && nowSec-state.lastShotAt>=0.14 && nowSec>=holdFireNextTry){   // 連發射速；章魚爆彈繞場期間暫停（不能自動射、不能自動引爆），引爆後自動恢復
+    // 鎖定目標還沒露頭時 shoot 會擋下（不扣分），就等著，不關閉、不浪費炮；重試節流免每幀狂試
+    if(!shoot()){
+      if(state.balance<cannonVal() && !lockGateBlocked()){
+        if(state.autoFire) setAutoFire(false);   // 分數不足只關連發開關；長按放開本來就停，不動開關狀態
+        holdFireNextTry=nowSec+0.4;
+      } else holdFireNextTry=nowSec+0.12;
+    }
   }
   // 魚群生成（財神演出時暫停生成，效能留給主演出）
   // 出魚加量（Black 實測覺得少）：只數畫面內／附近的魚當上限——舊版連畫面外
@@ -4877,8 +4920,8 @@ function loop(ts){
 
 /* ============ 輸入（實體機操作） ============
    搖桿式瞄準：左右拖曳畫面、按住 ◀ ▶ 或方向鍵轉炮台角度；
-   發射鍵（或空白鍵）開炮，連發開關保留。點畫面不會把炮彈送到點擊點，
-   也不點魚鎖定——鎖定按 LOCK 鍵開／關、自動鎖大隻，切換目標按按鈕。 */
+   發射鍵（或空白鍵）壓著連發、放開停止，連發開關保留。點畫面不會把炮彈送到點擊點；
+   直接點特殊目標／×100 以上大魚＝切換鎖定到那一隻，拖曳仍是轉炮台、不誤觸切換。 */
 function setAimAngle(a){
   state.aimAngle=Math.max(-Math.PI+0.16,Math.min(-0.16,a));
   state.aimX=cannonX+Math.cos(state.aimAngle)*320;
@@ -4892,12 +4935,16 @@ function rotateCannon(delta){
   if(state.lockMode&&state.lockTarget) return;   // 鎖定追蹤中不搶方向
   setAimAngle(state.aimAngle+delta);
 }
-let dragAim=null;   // {id,lastX} 拖曳瞄準中的指標
+let dragAim=null;   // {id,lastX,startX,startY,startT,candidate} 拖曳瞄準／點選判定中的指標
 canvas.addEventListener('pointerdown',e=>{
   audio();
   try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
   if(state.caishen){ tapCaishen(); return; }   // 財神演出連按
-  dragAim={id:e.pointerId,lastX:e.clientX};    // 按下只開始拖曳瞄準，不開炮
+  const r=canvas.getBoundingClientRect();
+  dragAim={id:e.pointerId,lastX:e.clientX,startX:e.clientX,startY:e.clientY,
+           startT:performance.now(),
+           candidate:lockableAtPoint(e.clientX-r.left,e.clientY-r.top)};
+  // 按下只開始拖曳瞄準，不開炮；放開時若幾乎沒移動、點在可鎖目標上，才切換鎖定
 });
 canvas.addEventListener('pointermove',e=>{
   if(!dragAim||e.pointerId!==dragAim.id) return;
@@ -4905,13 +4952,25 @@ canvas.addEventListener('pointermove',e=>{
   dragAim.lastX=e.clientX;
   if(dx) rotateCannon(dx*2.4/Math.max(320,W));   // 拖越遠轉越多，往右拖炮台往右轉
 });
-const endDrag=e=>{ if(dragAim&&e.pointerId===dragAim.id) dragAim=null; };
+const endDrag=e=>{
+  if(!dragAim||e.pointerId!==dragAim.id) return;
+  const d=dragAim; dragAim=null;
+  if(e.type!=='pointerup'||state.caishen) return;
+  // 點選切換鎖定：位移小、時間短才算點；拖曳轉炮台不切換。
+  // 放開時用放開位置再判一次（魚會游），點準哪隻鎖哪隻；小魚／空處不鎖、維持原鎖定。
+  if(Math.hypot(e.clientX-d.startX,e.clientY-d.startY)<=14*SCALE+6
+     && performance.now()-d.startT<=600){
+    const r=canvas.getBoundingClientRect();
+    const f=lockableAtPoint(e.clientX-r.left,e.clientY-r.top)||d.candidate;
+    if(f&&isLockable(f)) selectLockTarget(f);
+  }
+};
 canvas.addEventListener('pointerup',endDrag);
 canvas.addEventListener('pointercancel',endDrag);
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-/* 發射鍵：按一下打一發，按住不連發（自動連發只在連發開關開啟時）；
+/* 發射鍵：按壓當下先打一發，壓著就連發、放開停止（連發開關照舊獨立）；
    財神連按按它；章魚爆彈繞場期間不能射炮彈，手動按一下發射鍵＝引爆
-   （連發走 shoot() 被擋，不會自動射、也不會自動引爆）。 */
+   （連發走 shoot() 被擋，不會自動射、也不會自動引爆，長按也不會自動引爆）。 */
 const fireBtn=document.getElementById('fireBtn');
 function pressFire(src){
   audio();
@@ -4921,7 +4980,7 @@ function pressFire(src){
   if(fireHeld.has(key)) return;                     // 同一來源重複事件才去重
   fireHeld.add(key);
   state.firing=true; fireBtn.classList.add('on');
-  shoot(true);   // 每個新按壓打一發、按住不連發；舊來源若漏掉放開事件卡住，也擋不了新按壓發射
+  shoot(true);   // 每個新按壓先打一發，之後壓著由 update 連發迴圈接手；舊來源若漏掉放開事件卡住，也擋不了新按壓發射
 }
 function releaseFire(src){
   if(src) fireHeld.delete(src); else fireHeld.clear();
@@ -4969,7 +5028,7 @@ function bindTurn(id,dir){
 bindTurn('turnLeftBtn',-1);
 bindTurn('turnRightBtn',1);
 window.addEventListener('keydown',e=>{
-  if(e.code==='Space'){ e.preventDefault(); if(!e.repeat) pressFire('space'); }   // 按住空白鍵不連發，一下一下按
+  if(e.code==='Space'){ e.preventDefault(); if(!e.repeat) pressFire('space'); }   // 空白鍵同發射鍵：壓著連發、放開停止（repeat 去重）
   if(e.code==='ArrowLeft'||e.code==='KeyA'){ e.preventDefault(); turnKeyDir=-1; }
   if(e.code==='ArrowRight'||e.code==='KeyD'){ e.preventDefault(); turnKeyDir=1; }
   if(e.key==='+'||e.key==='=') changeCannon(1);
@@ -5251,7 +5310,8 @@ window.__game={ state, POOL, SPECIES, SPECIALS, ITEMS, CANNONS, CREDIT_CAP, BURS
   fishes:()=>fishes, nets:()=>nets, bullets:()=>bullets, dying:()=>dying, texts:()=>texts, spawnSpecial, spawnFish, deployNet, shoot, setAim, setAimAngle, rotateCannon, pressFire, releaseFire,
   captureProb, poolFullness, rerollPoolCycle, startPoolGrace, poolGraceRatio, smallFishDamp, tinyFishBoost, midFishBoost, rollLucky, caishenTriggerProb, poolGate, octopusDepthBoost, poolTarget, killFish, award, cannonVal, rollCaishenMult, caishenScale, caishenStopP, setCheatSoft, avoidCannon,
   partitionMult, partitionCaishen, shipTreasureMult, explodeCapture, chainLightning,
-  isLockable, lockableList, switchLockTarget, setLockMode, setAutoFire, LOCK_CATALOG, lockKindOf,
+  isLockable, lockableList, switchLockTarget, selectLockTarget, lockableAtPoint, setLockMode, setAutoFire, LOCK_CATALOG, lockKindOf,
+  get fireHeldCount(){ return fireHeld.size; },
   get lockWant(){ return state.lockWant; },
   isBigKind, bigSlotBusy, bigKindPresent, pendingBig:()=>pendingBig, hitEllipse, lockFullyEntered, lockGateBlocked, bulletSpeed,
   tapCaishen, startCaishen, startDragonShow, startBullShow, explodeShip, update,
