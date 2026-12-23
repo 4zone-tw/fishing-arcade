@@ -541,6 +541,11 @@
   #installBtn{ background:linear-gradient(180deg,#0e7a6e,#075a52 52%,#043a36);
     border-color:rgba(120,255,225,.75); color:#dcfff6; }
   #installBtn[hidden]{ display:none; }
+  #exitBtn{ background:linear-gradient(180deg,#8a2432,#5c1420 52%,#380a12);
+    border-color:rgba(255,140,150,.75); color:#ffe3e6; }
+  #exitModal .sheet,#leftModal .sheet{ width:min(420px,100%); text-align:center; }
+  .exitRow{ display:flex; gap:12px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+  .exitRow .abtn{ min-width:140px; }
   @media (max-width:899px){
     .hudTools{ flex-basis:100%; justify-content:flex-end; }
   }
@@ -688,6 +693,7 @@
   <div class="hudTools">
     <button class="hudBtn" id="fullscreenBtn" aria-pressed="false" aria-label="全螢幕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="fullscreenLabel">全螢幕</span></button>
     <button class="hudBtn" id="installBtn" aria-label="安裝到桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.5 10 12 14.5 16.5 10M4 19h16"/></svg><span>安裝桌面</span></button>
+    <button class="hudBtn" id="exitBtn" aria-label="離開遊戲"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>離開</span></button>
   </div>
   <div class="pill" id="clockPill" style="display:none"></div>
 </div>
@@ -744,6 +750,20 @@
     <p class="note" id="installNote"></p>
     <ol class="installSteps" id="installSteps"></ol>
     <div class="closeRow"><button class="abtn gold" id="installClose" style="min-width:160px">知道了</button></div>
+  </div>
+</div>
+<div class="modal" id="exitModal" role="dialog" aria-label="離開遊戲確認">
+  <div class="sheet">
+    <h2>離開遊戲？</h2>
+    <p class="note">離開後這一局餘額與獎池不會保留。</p>
+    <div class="exitRow"><button class="abtn" id="exitCancel">繼續玩</button><button class="abtn gold" id="exitConfirm">離開</button></div>
+  </div>
+</div>
+<div class="modal" id="leftModal" role="dialog" aria-label="已離開遊戲">
+  <div class="sheet">
+    <h2>已離開遊戲</h2>
+    <p class="note">瀏覽器擋下自動關閉，請手動關閉這個分頁／視窗。</p>
+    <div class="exitRow"><button class="abtn gold" id="leftReturn">回到遊戲</button></div>
   </div>
 </div>
 <script>
@@ -5250,6 +5270,37 @@ document.getElementById('soundBtn').addEventListener('click',function(){
   });
   installModal.addEventListener('click',function(e){
     if(e.target===installModal) installModal.classList.remove('open');
+  });
+
+  /* 離開遊戲：先跳確認，確認後試著關閉頁面。
+     window.close 只對腳本開的視窗有效，一般分頁多半被瀏覽器擋下；
+     擋下就顯示已離開畫面請手動關閉，不假裝關掉。 */
+  var exitModal=document.getElementById('exitModal');
+  var leftModal=document.getElementById('leftModal');
+  document.getElementById('exitBtn').addEventListener('click',function(){
+    releaseFire();
+    exitModal.classList.add('open');
+  });
+  document.getElementById('exitCancel').addEventListener('click',function(){
+    exitModal.classList.remove('open');
+  });
+  exitModal.addEventListener('click',function(e){
+    if(e.target===exitModal) exitModal.classList.remove('open');
+  });
+  document.getElementById('exitConfirm').addEventListener('click',function(){
+    releaseFire();
+    exitModal.classList.remove('open');
+    if(isFullscreen()){
+      var exit=document.exitFullscreen||document.webkitExitFullscreen;
+      if(exit){ var p=exit.call(document); if(p&&p.catch)p.catch(function(){}); }
+    }
+    try{ window.close(); }catch(e){}
+    setTimeout(function(){
+      if(!window.closed) leftModal.classList.add('open');
+    },350);
+  });
+  document.getElementById('leftReturn').addEventListener('click',function(){
+    leftModal.classList.remove('open');
   });
 })();
 const payModal=document.getElementById('payModal');
