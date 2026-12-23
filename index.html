@@ -546,6 +546,9 @@
   #exitModal .sheet,#leftModal .sheet{ width:min(420px,100%); text-align:center; }
   .exitRow{ display:flex; gap:12px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
   .exitRow .abtn{ min-width:140px; }
+  /* 淨贏分數字加大，一眼看得到輸贏 */
+  .pill.win .val{ font-size:clamp(22px,4.5vw,30px); font-weight:900; line-height:1.05; }
+  .pill.win .lab{ font-size:12px; }
   @media (max-width:899px){
     .hudTools{ flex-basis:100%; justify-content:flex-end; }
   }
