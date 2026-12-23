@@ -805,7 +805,7 @@ const LUCKY = { maxMult:400, min:2, max:10, chance:0.02 };
    深度加成最高 ×8（見 octopusDepthBoost），爆彈本身的炸魚判定不動。 */
 const ITEMS = [
   {id:'caishen', name:'財神一路發（最大獎）', desc:'全機最大獎。打到財神後財神被打爆、縮成一顆藍色電光球（扁圓盤、白藍漩渦中心），一跳一跳彈向炮台，閃光爆開財神彈出來，倒數 3、2、1 後才開始連續按發射鍵搖聚寶盆（倒數期間按發射不計入）；搖兩三下算一段、給一次分數，搖幾段決定累積多少；十秒沒按會自動結算進定格——每段後隨機判定停或繼續，運氣不好搖幾段就停、搖越久分越多，玩家猜不到還要搖幾下；累積 ×600～×6000 乘炮值，×3000 以上才會搖到快一分鐘，按越快不會開越大。主要看獎池水位與吃／吐分期，累積投入夠了比較容易觸發；吃分期很難開，但偶爾還是會開。每段倍率從財神頭頂彈出、聚寶盆綠光爆開、紅紙片飛散，財神跟著一跳一跳。', p:0.30},
-  {id:'ship',    name:'維京船（第二大獎）',   desc:'第二大獎。攻擊命中過程有機會噴隨機寶物（寶石 ×10／黃金聖杯 ×20／古雕像 ×35／皇冠 ×50，乘炮值）；船爆主要看獎池水位，池滿機率拉高但隨機決定、不是池滿必爆，固定 ×1000（乘炮值）一次給，金光一直閃、錢幣一直往八方向外噴，演出拉長，心跳停頓後一次大爆定格，不分段跳分，噴寶是額外的。', p:0.00013},
+  {id:'ship',    name:'維京船（第二大獎）',   desc:'第二大獎。攻擊命中過程噴隨機寶物，頻率跟打小魚一樣看獎池、池越滿噴越多次（寶石 ×20／黃金聖杯 ×20／古雕像 ×35／皇冠 ×50，乘炮值）；船爆主要看獎池水位，池滿機率拉高但隨機決定、不是池滿必爆，固定 ×1000（乘炮值）一次給，金光一直閃、錢幣一直往八方向外噴，演出拉長，心跳停頓後一次大爆定格，不分段跳分，噴寶是額外的。', p:0.00013},
   {id:'lightning',name:'連鎖閃電',desc:'一顆透明電球裡包著電鰻，體型比章魚再小一號。沒有集氣、沒有蓄電條，打中就是一般命中，觸發只看獎池，餵夠才開；放電時閃電在魚之間跳躍連鎖，隨機電 ×400 以下的魚多隻，被電的魚抖動發光，機率判定捕獲。連鎖閃電本身沒有分數，賺的是電死其他魚的分。', p:0.006},
   {id:'thunder', name:'轟天雷（彩色章魚）', desc:'膨脹變彩色流光的大章魚，整隻紅橙黃綠藍紫流動（跟普通章魚同一隻的轟天雷形態），本身不好打爆，獎池餵夠才比較容易觸發，前面輸越多、池越深越好打；打爆後全畫面爆炸判定：小魚全炸，×100／×200／×400 大魚有機會被炸死，但炸不死魔龍、金牛與維京船（牠們只閃一下）。章魚本身沒有分數，賺的是炸死其他魚的分。', p:0.0032},
   {id:'octopus', name:'章魚爆彈', desc:'章魚本身不好打死，要餵夠獎池才比較容易觸發；前面輸越多、獎池越深，章魚越好打。普通型態打爆後章魚脹紅臉在畫面隨機繞場十秒，繞場期間不能射炮彈、連發也會暫停，要手動按一下發射鍵引爆炸範圍內的魚（×15 以下小魚必炸死，中大魚看機率、獎池越軟越好炸），沒按十秒到自動爆炸；範圍內的魔龍與維京船有低機率被炸死（看獎池，獎池軟的時候才比較有機會；船沒炸爆也可能只是噴寶）。模式看打到當下狀態：彩色轟天雷形態當下打爆是全畫面判定（小魚全炸，×100／×200／×400 大魚有機會，但炸不死龍／牛／船），普通紅色當下打到就鎖定繞跑模式、不再變彩色。章魚本身沒有分數，賺的是炸死其他魚的分。', p:0.004},
@@ -2403,15 +2403,24 @@ function drawBullShow(t){
 }
 
 /* 維京船：噴寶 ×25/30/50（額外），船爆固定 ×1000 */
-/* 船寶物四階：皇冠最大最稀有（×50）＞古雕像（×35）＞黃金聖杯（×20）＞寶石最小最常見（×10） */
+/* 船寶物四階：皇冠最大最稀有（×50）＞古雕像（×35）＞黃金聖杯（×20）＝寶石最常見（×20） */
 function rollShipTreasure(){
   const r=Math.random();
   if(r<0.05) return {kind:'crown', name:'皇冠', mult:50};
   if(r<0.18) return {kind:'statue', name:'古雕像', mult:35};
   if(r<0.45) return {kind:'chalice', name:'黃金聖杯', mult:20};
-  return {kind:'gem', name:'寶石', mult:10};
+  return {kind:'gem', name:'寶石', mult:20};
 }
 function shipTreasureMult(){ return rollShipTreasure().mult; }
+/* 噴寶頻率跟打小魚一樣看獎池（Black 2026-12-23）：照 ×12 小魚的
+   捕獲公式 captureProb 走——吃分期約 1.0%/網、中性期約 2.4%/網、
+   軟期約 7.6%/網，池越滿噴越多次；滿池低分地板會衝到三成太爆，
+   封頂 9%/網（超軟 16%）。舊版固定 1.4%×factor，新版約 1.7 倍次數，
+   給分就噴、噴的次數變多，連噴照舊看獎池軟度。 */
+function shipSprayProb(){
+  if(POOL.cheatSoft) return 0.16;
+  return Math.min(0.09, captureProb(12,0));
+}
 function sprayShipTreasure(f,cannon,chain){
   const tr=rollShipTreasure(), m=tr.mult;
   // 噴寶時船抖一下：像要爆的假爆緊張感，其實只是噴寶
@@ -2601,7 +2610,7 @@ function rollItem(f,cannon){
     // 超軟模式大獎要打得死，船爆直接拉到跟其他大獎同級（約一成/網）。
     const shipP=POOL.cheatSoft?0.10:Math.max(p,0.0028*Math.pow(poolFullness(),2));
     if(Math.random()<shipP){ explodeShip(f,cannon); return true; }
-    if(Math.random()<(POOL.cheatSoft?0.14:0.014*POOL.factor)) sprayShipTreasure(f,cannon);
+    if(Math.random()<shipSprayProb()) sprayShipTreasure(f,cannon);
     return false;
   }
   if(Math.random()>=p) return false;
@@ -5311,7 +5320,7 @@ requestAnimationFrame(loop);
 window.__game={ state, POOL, SPECIES, SPECIALS, ITEMS, CANNONS, CREDIT_CAP, BURST_SCORE, LUCKY, checkBurst,
   fishes:()=>fishes, nets:()=>nets, bullets:()=>bullets, dying:()=>dying, texts:()=>texts, spawnSpecial, spawnFish, deployNet, shoot, setAim, setAimAngle, rotateCannon, pressFire, releaseFire,
   captureProb, poolFullness, rerollPoolCycle, startPoolGrace, poolGraceRatio, smallFishDamp, tinyFishBoost, midFishBoost, rollLucky, caishenTriggerProb, poolGate, octopusDepthBoost, poolTarget, killFish, award, cannonVal, rollCaishenMult, caishenScale, caishenStopP, setCheatSoft, avoidCannon,
-  partitionMult, partitionCaishen, shipTreasureMult, explodeCapture, chainLightning,
+  partitionMult, partitionCaishen, shipTreasureMult, shipSprayProb, explodeCapture, chainLightning,
   isLockable, lockableList, switchLockTarget, selectLockTarget, lockableAtPoint, setLockMode, setAutoFire, LOCK_CATALOG, lockKindOf,
   get fireHeldCount(){ return fireHeld.size; },
   get lockWant(){ return state.lockWant; },
