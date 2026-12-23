@@ -711,7 +711,7 @@
   <div class="pill" id="clockPill" style="display:none"></div>
 </div>
 <div id="banner"></div>
-<div class="hint" id="hint">先投錢進分；◀ ▶ 轉炮台（轉向解除鎖定），發射壓著連發；點大魚／特殊目標切換鎖定</div>
+<div class="hint" id="hint">先投錢進分；滑動畫面／◀ ▶ 轉炮台（轉向解除鎖定），發射壓著連發；點大魚／特殊目標切換鎖定</div>
 <div class="bar">
   <div class="deckTop">
     <div class="balanceCol">
@@ -4998,7 +4998,16 @@ canvas.addEventListener('pointermove',e=>{
   if(!dragAim||e.pointerId!==dragAim.id) return;
   const dx=e.clientX-dragAim.lastX;
   dragAim.lastX=e.clientX;
-  if(dx) rotateCannon(dx*2.4/Math.max(320,W));   // 拖越遠轉越多，往右拖炮台往右轉
+  // Black 2026-12-24：滑動畫面也可以移動射擊方向——滑超過門檻後炮口直接跟手指位置走，
+  // 滑到哪指哪；門檻內不轉，點魚切鎖定不受影響。滑動轉向解除鎖定（rotateCannon 同路徑）。
+  const moved=Math.hypot(e.clientX-dragAim.startX,e.clientY-dragAim.startY);
+  if(moved<=14*SCALE+6) return;
+  if(state.caishen) return;
+  const r=canvas.getBoundingClientRect();
+  const tx=e.clientX-r.left, ty=e.clientY-r.top;
+  const target=Math.atan2(ty-cannonY,tx-cannonX);
+  const clamped=Math.max(-Math.PI+0.16,Math.min(-0.16,target));
+  rotateCannon(clamped-state.aimAngle);
 });
 const endDrag=e=>{
   if(!dragAim||e.pointerId!==dragAim.id) return;
