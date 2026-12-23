@@ -103,8 +103,8 @@
   .hudBtn:active { transform:translateY(2px); box-shadow:0 1px 0 #05223d; }
   .hudBtn.gold { background:linear-gradient(180deg,#e8a812,#9c6a00); border-color:rgba(255,225,140,.8); color:#fff8e0;
     box-shadow:0 3px 0 #5e3f00, 0 4px 10px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.45); }
-  .aimCtl { display:flex; gap:9px; align-items:center; }
-  .turnBtn { flex:1; height:72px; border-radius:20px; font-size:27px; font-weight:900; touch-action:none;
+  .aimCtl { display:flex; gap:16px; align-items:center; }
+  .turnBtn { flex:1; height:88px; border-radius:22px; font-size:34px; font-weight:900; touch-action:none;
     background:linear-gradient(180deg,#1b6fb8,#0b3f73); border:2px solid rgba(140,215,255,.65); color:#eaf6ff;
     box-shadow:0 4px 0 #062a4d, 0 6px 14px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.35); }
   .turnBtn.on, .turnBtn:active { transform:translateY(3px); background:linear-gradient(180deg,#ffb300,#c47a00);
@@ -187,7 +187,7 @@
     .ctlGroup{width:min(55vw,272px);gap:6px}
     .ctlGroup .tbtn{flex:1;padding:0 1px;font-size:14px;height:58px}
     #lockCell{width:56px;min-height:58px;border-radius:14px}
-    .aimCtl{gap:8px} .turnBtn{height:68px;font-size:25px}
+    .aimCtl{gap:16px} .turnBtn{height:84px;font-size:32px}
     .fireBtn{width:106px;height:106px;font-size:23px;letter-spacing:3px}
     .hudBtn{height:38px;min-height:38px;padding:0 11px;font-size:13px}
     .hint{bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 340px);font-size:12px;padding:0 12px} }
@@ -364,8 +364,8 @@
     .deckTop,.deckMain{ display:contents; }
     .leftZone,#cheatBtn,#restartBtn,.topSwapBtn,.rightZone{ grid-row:1; }   /* 明確同列，不然自動排版會把面板撐成兩列 */
     .leftZone{ grid-column:1; flex-direction:row; align-items:center; gap:14px; width:auto; }
-    .aimCtl{ width:150px; flex:none; }
-    .turnBtn{ height:62px; font-size:24px; }
+    .aimCtl{ width:192px; flex:none; gap:14px; }
+    .turnBtn{ height:76px; font-size:30px; }
     .cannonCtl{ gap:7px; }
     .cbtn{ flex:0 0 46px; height:62px; font-size:26px; }
     .cannonNum{ min-width:66px; height:62px; }
@@ -385,8 +385,8 @@
   }
   @media (min-width:1400px){
     .bar{ column-gap:18px; padding:24px 26px 16px; }
-    .aimCtl{ width:205px; }
-    .turnBtn{ height:68px; }
+    .aimCtl{ width:254px; gap:16px; }
+    .turnBtn{ height:84px; font-size:34px; }
     .cbtn{ flex-basis:56px; height:68px; }
     .cannonNum{ min-width:78px; height:68px; }
     .cannonNum span{ font-size:26px; }
@@ -407,11 +407,11 @@
   @media (min-width:900px) and (max-width:1200px){
     .bar{ column-gap:10px; padding:20px 14px 12px; }
     .leftZone{ gap:10px; }
-    .aimCtl{ width:110px; }
+    .aimCtl{ width:144px; gap:12px; }
     .cbtn{ flex-basis:40px; }
     #cheatBtn,#restartBtn,.topSwapBtn{ padding:0 10px; font-size:13px; }
     .rightZone{ gap:10px; }
-    .ctlGroup{ width:205px; }
+    .ctlGroup{ width:182px; }
     .ctlGroup .tbtn{ font-size:13px; }
     .fireBtn{ width:78px; height:78px; font-size:19px; }
   }
@@ -570,8 +570,8 @@
     .deckTop,.deckMain{ display:contents; }
     .leftZone,#cheatBtn,#restartBtn,#autoBtn,.rightZone{ grid-row:1; }
     .leftZone{ grid-column:1; flex-direction:row; align-items:center; gap:7px; width:auto; flex:none; }
-    .aimCtl{ width:104px; flex:none; gap:6px; }
-    .turnBtn{ height:56px; font-size:22px; border-radius:16px; min-width:0; }
+    .aimCtl{ width:134px; flex:none; gap:12px; }
+    .turnBtn{ height:68px; font-size:28px; border-radius:18px; min-width:0; }
     .cannonCtl{ gap:5px; }
     .cbtn{ flex:0 0 36px; height:56px; font-size:24px; border-radius:14px; min-width:0; }
     .cannonDisc{ width:56px; height:56px; }
@@ -582,7 +582,7 @@
     #autoBtn{ grid-column:4; position:static; right:auto; bottom:auto; margin:0;
       height:52px; padding:0 12px; font-size:14px; }
     .rightZone{ grid-column:5; flex-direction:row; align-items:center; gap:8px; margin-left:0; }
-    .ctlGroup{ width:196px; gap:6px; }
+    .ctlGroup{ width:172px; gap:6px; }
     .ctlGroup .tbtn{ flex:1; height:52px; padding:0 2px; font-size:13px; min-width:0; }
     #lockCell{ width:50px; min-height:52px; border-radius:14px; }
     .fireBtn{ width:76px; height:76px; font-size:20px; letter-spacing:2px; }
@@ -601,7 +601,7 @@
       padding-left:max(8px,env(safe-area-inset-left,0px));
       padding-right:max(8px,env(safe-area-inset-right,0px)); }
     .leftZone{ gap:6px; }
-    .aimCtl{ width:92px; }
+    .aimCtl{ width:118px; gap:10px; }
     .cbtn{ flex-basis:32px; }
     .cannonDisc{ width:50px; height:50px; }
     .cannonDisc::after{ inset:10px; }
@@ -610,7 +610,7 @@
     #restartBtn{ padding:0 8px; font-size:12px; }
     #autoBtn{ padding:0 10px; font-size:13px; }
     .rightZone{ gap:6px; }
-    .ctlGroup{ width:176px; }
+    .ctlGroup{ width:156px; }
     .ctlGroup .tbtn{ font-size:12px; }
     #lockCell{ width:44px; }
     .fireBtn{ width:70px; height:70px; font-size:18px; }
@@ -619,15 +619,15 @@
   @media (orientation:landscape) and (max-height:540px) and (max-width:700px){
     .bar{ column-gap:5px; }
     .leftZone{ gap:5px; }
-    .aimCtl{ width:84px; gap:5px; }
-    .turnBtn{ height:52px; font-size:20px; }
+    .aimCtl{ width:106px; gap:9px; }
+    .turnBtn{ height:62px; font-size:25px; }
     .cbtn{ flex-basis:30px; height:52px; font-size:22px; }
     .cannonDisc{ width:46px; height:46px; }
     .cannonDisc span{ font-size:15px; }
     #cheatBtn{ height:48px; padding:0 7px; font-size:11px; }
     #restartBtn{ height:48px; padding:0 7px; font-size:11px; }
     #autoBtn{ height:48px; padding:0 9px; font-size:12px; }
-    .ctlGroup{ width:162px; gap:5px; }
+    .ctlGroup{ width:146px; gap:5px; }
     .ctlGroup .tbtn{ height:48px; font-size:11px; }
     #lockCell{ width:40px; min-height:48px; }
     .fireBtn{ width:64px; height:64px; font-size:16px; }
@@ -692,7 +692,7 @@
   <div class="pill" id="clockPill" style="display:none"></div>
 </div>
 <div id="banner"></div>
-<div class="hint" id="hint">先投錢進分；◀ ▶ 轉炮台，發射壓著連發；點大魚／特殊目標切換鎖定</div>
+<div class="hint" id="hint">先投錢進分；◀ ▶ 轉炮台（轉向解除鎖定），發射壓著連發；點大魚／特殊目標切換鎖定</div>
 <div class="bar">
   <div class="deckTop">
     <div class="balanceCol">
@@ -728,7 +728,7 @@
 <div class="modal" id="payModal" role="dialog" aria-label="倍率表">
   <div class="sheet">
     <h2>倍 率 表</h2>
-    <p class="note">私人版・不公開。背景音樂與音效全部即時合成，照捕魚機／拉霸爆分感設計：金幣雨、升調琶音、鼓點與鑼。背景音樂是舒服的水下五聲音階循環，音量壓在音效下面、跟音效開關一起開關（第一次點畫面或按鈕後開始）；一次死太多隻時音效會自動節流、只留最重要的聲音，順暢優先。得分 ＝ 炮值 × 倍率，炮值 500～5000，押注 500 分一個單位（＋/－ 每按一格加減 500）。操作照實體機：左右拖曳或按 ◀ ▶ 轉炮台角度、按發射鍵開炮（不是點哪打哪）；一發四顆子彈緊湊並排沿炮口方向直飛（扣分與判定照一發計算，不扣四次分）、碰到四邊牆壁整排一起平行反彈（上下左右都反彈，下牆是控制區上緣），碰到魚才展開漁網——不是一個大網，是四個蛛網並排疊加（整體約牛身大小略小，半透明蛛網，連發時多組四網同時展開），沒鎖定的情況下四網範圍內都會打到——魚身只要碰到網邊就算在範圍內，範圍內所有魚一起判定捕獲（打不打得死仍看獎池機率），沒碰到魚就在四邊牆之間反彈到飛行時間上限才消失。倍率越高，捕獲機率越低；最小隻的小魚（×2 小紅魚／×3 小藍魚／×4 黑魚）特別調軟，吃分期也打得死、同網後面幾隻也有機會，不再整群打下去一隻都不死，但仍不是一發必死、一網不會清掉整群；粉紅精靈這類中型魚（×18～×50）捕獲率照倍率階梯走，獎池滿的時候另有地板補軟、倍率越低越好開，不再跟低分魚斷層，咬分期照舊硬；超軟模式下每網都有明顯機會打死。炮值只影響每發成本與得分，不影響機率與漁網大小。鎖定按 LOCK 鍵開／關，開了自動鎖 ×100 以上的魚與特殊目標（金牛、魔龍、章魚、維京船、財神等），按「切換目標」依序換預鎖種類（下一隻大魚→藍鯨→白鯨→彩虹鯨→章魚（轟天雷同隻）→連鎖閃電→維京船→魔龍→金牛→財神），目標還沒出現也能先切好、LOCK 按鈕旁邊的格子只顯示目標圖片（半透明虛線框＝等進場，實線金框＝已鎖上），等它進場自動鎖上，其他大魚來了也不鎖、不發射；場上大魚（×100 以上加特殊目標）不同種類可以同時在場，同種類最多一隻（轟天雷是整隻變彩色流光的章魚，跟普通章魚算同種，不會一次兩隻）；大魚不中途轉頭，一路走完離場，下次隨機方向、隨機間隔再進場，出場時間不固定。鎖定時目標冒頭露出一部分就能打、判定跟可見部分走，快離開還剩一部分也打得到，完全沒露頭才先瞄不射、不扣分；子彈只判定鎖定目標、穿過小魚不被擋下，沒打到就飛走反彈，目標消失後那發變一般判定，鎖定不解除、維持預鎖同一種類等下一隻同種出現自動鎖上（等待期間不發射），連發可與鎖定同時開。所有贏分都直接加入餘額，餘額數字會滾動累加看得到進分；左上「淨贏分」＝總給分－總射擊成本，投錢進分不算贏。記帳關係：餘額＝累計投錢＋淨贏分（爆機只演出不扣餘額），所以淨贏分跟餘額本來就差累計投錢，餘額框下方有寫累計投錢可對帳。獎項層級：財神最大獎（×600～×6000），其次維京船（船爆 ×1000），再來金牛（×500～×1000）與魔龍（×200～×800），其下彩虹鯨 ×400、白鯨 ×200、藍鯨 ×100，體型魔龍全場最大、比財神大一點（財神仍是最大獎），藍鯨／白鯨／彩虹鯨再放大、身形修長不胖，體型與演出份量照層級排；連鎖閃電是 Boss 級放電道具。最小的小魚身形細長、游速較快，成群結隊以隊形一起游、不是散的，進場頻繁，走八個方向（上下左右加四個斜向）。整體機率看獎池週期：獎池門檻與水位每輪隨機重抽、不可預測固定規律，吃分期中大魚難死、最小隻小魚仍留基本機會，吐分期才全面好打；獎池以炮值倍率計，換炮值不改變吃吐節奏；一次開大後獎池慢慢收、不立刻變硬；財神常見約一千萬上下（五千炮），單次破兩千萬很少；獎池滿的時候低分魚（×15 以下）特別好開，網心捕獲率大幅拉高、同一網後面幾隻也不太衰減，一網能帶走好幾隻，倍率越低越好開；大魚也是，主要看獎池水位／累積分數，池越滿藍鯨、白鯨、彩虹鯨、魔龍、金牛越好開，船爆與財神觸發也跟著拉高，吃分期照樣難開，但不是完全不開——硬的時候財神偶爾還是會開、不一定輸，主要還是看獎池水位跟吃／吐分期。前面輸越多、獎池越深，章魚越好打（它上限不高）；金牛、魔龍、船爆、財神等大獎同樣看獎池，池越深機率越高，但池滿只是機率拉高、隨機決定，也有可能池滿就是還不吐，不是池滿必開。連鎖閃電與章魚爆彈／轟天雷打死的小魚分數不逐隻跳，效果結束一起結算跳總分（橫幅寫幾隻共多少分）。維京船船爆固定 ×1000 一次給：金光一直閃、錢幣一直往八方向外噴，演出拉長，心跳停頓後一次大爆定格，不分段跳分。按底部「作弊干擾器」直接降到超軟模式：獎池立刻灌滿，捕獲、大魚與特殊道具觸發都拉到超軟，開著期間維持超軟，再按一次關閉回到正常獎池。按「重開機」直接重整頁面，餘額、淨贏分與獎池全部歸零、整台機台從零重新開始。餘額突破 20,000,000 分爆機：只演出不結算、不扣餘額，餘額繼續累積，每再破一個兩千萬再爆一次；財神搖聚寶盆還沒結算時跨過兩千萬，爆機不會終止財神、照樣能繼續連按，爆機演出等財神結算結束後才播；獎池不重置，大開後慢慢收、不連續往上衝。直向橫向都能玩，轉手機畫面會跟著轉，橫向是街機寬畫面。上方「全螢幕」把畫面放大到整個螢幕並轉成橫向，再按一次離開；「安裝桌面」把遊戲裝到桌面／主畫面，之後點圖示直接開、全螢幕玩。</p>
+    <p class="note">私人版・不公開。背景音樂與音效全部即時合成，照捕魚機／拉霸爆分感設計：金幣雨、升調琶音、鼓點與鑼。背景音樂是舒服的水下五聲音階循環，音量壓在音效下面、跟音效開關一起開關（第一次點畫面或按鈕後開始）；一次死太多隻時音效會自動節流、只留最重要的聲音，順暢優先。得分 ＝ 炮值 × 倍率，炮值 500～5000，押注 500 分一個單位（＋/－ 每按一格加減 500）。操作照實體機：左右拖曳或按 ◀ ▶ 轉炮台角度、按發射鍵開炮（不是點哪打哪）；一發四顆子彈緊湊並排沿炮口方向直飛（扣分與判定照一發計算，不扣四次分）、碰到四邊牆壁整排一起平行反彈（上下左右都反彈，下牆是控制區上緣），碰到魚才展開漁網——不是一個大網，是四個蛛網並排疊加（整體約牛身大小略小，半透明蛛網，連發時多組四網同時展開），沒鎖定的情況下四網範圍內都會打到——魚身只要碰到網邊就算在範圍內，範圍內所有魚一起判定捕獲（打不打得死仍看獎池機率），沒碰到魚就在四邊牆之間反彈到飛行時間上限才消失。倍率越高，捕獲機率越低；最小隻的小魚（×2 小紅魚／×3 小藍魚／×4 黑魚）特別調軟，吃分期也打得死、同網後面幾隻也有機會，不再整群打下去一隻都不死，但仍不是一發必死、一網不會清掉整群；粉紅精靈這類中型魚（×18～×50）捕獲率照倍率階梯走，獎池滿的時候另有地板補軟、倍率越低越好開，不再跟低分魚斷層，咬分期照舊硬；超軟模式下每網都有明顯機會打死。炮值只影響每發成本與得分，不影響機率與漁網大小。鎖定按 LOCK 鍵開／關，開了自動鎖 ×100 以上的魚與特殊目標（金牛、魔龍、章魚、維京船、財神等），按「切換目標」依序換預鎖種類（下一隻大魚→藍鯨→白鯨→彩虹鯨→章魚（轟天雷同隻）→連鎖閃電→維京船→魔龍→金牛→財神），目標還沒出現也能先切好、LOCK 按鈕旁邊的格子只顯示目標圖片（半透明虛線框＝等進場，實線金框＝已鎖上），等它進場自動鎖上，其他大魚來了也不鎖、不發射；場上大魚（×100 以上加特殊目標）不同種類可以同時在場，同種類最多一隻（轟天雷是整隻變彩色流光的章魚，跟普通章魚算同種，不會一次兩隻）；大魚不中途轉頭，一路走完離場，下次隨機方向、隨機間隔再進場，出場時間不固定。鎖定時目標冒頭露出一部分就能打、判定跟可見部分走，快離開還剩一部分也打得到，完全沒露頭才先瞄不射、不扣分；子彈只判定鎖定目標、穿過小魚不被擋下，沒打到就飛走反彈，目標消失後那發變一般判定，鎖定不解除、維持預鎖同一種類等下一隻同種出現自動鎖上（等待期間不發射），連發可與鎖定同時開；但左右轉炮台（◀ ▶／方向鍵／左右拖曳）會解除鎖定、交回手動瞄準。所有贏分都直接加入餘額，餘額數字會滾動累加看得到進分；左上「淨贏分」＝總給分－總射擊成本，投錢進分不算贏。記帳關係：餘額＝累計投錢＋淨贏分（爆機只演出不扣餘額），所以淨贏分跟餘額本來就差累計投錢，餘額框下方有寫累計投錢可對帳。獎項層級：財神最大獎（×600～×6000），其次維京船（船爆 ×1000），再來金牛（×500～×1000）與魔龍（×200～×800），其下彩虹鯨 ×400、白鯨 ×200、藍鯨 ×100，體型魔龍全場最大、比財神大一點（財神仍是最大獎），藍鯨／白鯨／彩虹鯨再放大、身形修長不胖，體型與演出份量照層級排；連鎖閃電是 Boss 級放電道具。最小的小魚身形細長、游速較快，成群結隊以隊形一起游、不是散的，進場頻繁，走八個方向（上下左右加四個斜向）。整體機率看獎池週期：獎池門檻與水位每輪隨機重抽、不可預測固定規律，吃分期中大魚難死、最小隻小魚仍留基本機會，吐分期才全面好打；獎池以炮值倍率計，換炮值不改變吃吐節奏；一次開大後獎池慢慢收、不立刻變硬；財神常見約一千萬上下（五千炮），單次破兩千萬很少；獎池滿的時候低分魚（×15 以下）特別好開，網心捕獲率大幅拉高、同一網後面幾隻也不太衰減，一網能帶走好幾隻，倍率越低越好開；大魚也是，主要看獎池水位／累積分數，池越滿藍鯨、白鯨、彩虹鯨、魔龍、金牛越好開，船爆與財神觸發也跟著拉高，吃分期照樣難開，但不是完全不開——硬的時候財神偶爾還是會開、不一定輸，主要還是看獎池水位跟吃／吐分期。前面輸越多、獎池越深，章魚越好打（它上限不高）；金牛、魔龍、船爆、財神等大獎同樣看獎池，池越深機率越高，但池滿只是機率拉高、隨機決定，也有可能池滿就是還不吐，不是池滿必開。連鎖閃電與章魚爆彈／轟天雷打死的小魚分數不逐隻跳，效果結束一起結算跳總分（橫幅寫幾隻共多少分）。維京船船爆固定 ×1000 一次給：金光一直閃、錢幣一直往八方向外噴，演出拉長，心跳停頓後一次大爆定格，不分段跳分。按底部「作弊干擾器」直接降到超軟模式：獎池立刻灌滿，捕獲、大魚與特殊道具觸發都拉到超軟，開著期間維持超軟，再按一次關閉回到正常獎池。按「重開機」直接重整頁面，餘額、淨贏分與獎池全部歸零、整台機台從零重新開始。餘額突破 20,000,000 分爆機：只演出不結算、不扣餘額，餘額繼續累積，每再破一個兩千萬再爆一次；財神搖聚寶盆還沒結算時跨過兩千萬，爆機不會終止財神、照樣能繼續連按，爆機演出等財神結算結束後才播；獎池不重置，大開後慢慢收、不連續往上衝。直向橫向都能玩，轉手機畫面會跟著轉，橫向是街機寬畫面。上方「全螢幕」把畫面放大到整個螢幕並轉成橫向，再按一次離開；「安裝桌面」把遊戲裝到桌面／主畫面，之後點圖示直接開、全螢幕玩。</p>
     <h3>普通魚種</h3>
     <div class="grid" id="payGrid"></div>
     <h3>特殊魚種</h3>
@@ -4590,7 +4590,7 @@ function update(dt){
   }
   state.recoil=Math.max(0,state.recoil-dt*9);
   state.muzzle=Math.max(0,state.muzzle-dt*12);
-  // 按住 ◀ ▶ 或方向鍵：炮台持續轉向（鎖定追蹤中不搶方向）
+  // 按住 ◀ ▶ 或方向鍵：炮台持續轉向（轉向即解除鎖定，見 rotateCannon）
   const turnDir=turnBtnDir||turnKeyDir;
   if(turnDir) rotateCannon(turnDir*1.55*dt);
   updateLock();
@@ -4931,8 +4931,10 @@ function setAim(x,y){   // 鎖定自動追蹤用：炮台轉向目標（含提�
   setAimAngle(Math.atan2(y-cannonY,x-cannonX));
 }
 function rotateCannon(delta){
-  if(state.caishen) return;
-  if(state.lockMode&&state.lockTarget) return;   // 鎖定追蹤中不搶方向
+  if(state.caishen||!delta) return;
+  // Black 2026-12-23：左右切換方向（◀ ▶ 按鈕／方向鍵／左右拖曳）即解除鎖定，
+  // 炮台交回手動；鎖定自動追蹤走 setAim，不經這裡，不會自己解除。
+  if(state.lockMode) setLockMode(false,true);
   setAimAngle(state.aimAngle+delta);
 }
 let dragAim=null;   // {id,lastX,startX,startY,startT,candidate} 拖曳瞄準／點選判定中的指標
