@@ -562,6 +562,24 @@
   @media (max-width:899px){
     .hudTools{ flex-basis:100%; justify-content:flex-end; }
   }
+  /* 手機直立上方 HUD 固定兩列（2026-12-24 Black 真機：上方按鈕跳動）：
+     原本 flex-wrap 會因淨贏分位數變寬而把投錢／音效／倍率表擠到下一列，
+     分數一變按鈕就上下跳。直立改 grid 固定列高與欄位，淨贏分只在左欄
+     內縮放，右側與第二列按鈕位置不隨分數位數移動。 */
+  @media (orientation:portrait) and (max-width:899px){
+    .hud{ display:grid; grid-template-columns:minmax(0,1fr) auto;
+      grid-template-rows:48px 36px; grid-template-areas:"win btns" "tools tools";
+      align-items:center; column-gap:4px; row-gap:6px; }
+    .hud .pill.win{ grid-area:win; justify-self:start; max-width:100%;
+      height:40px; padding:4px 8px; overflow:hidden; }
+    .hud .pill.win .lab{ font-size:10px; letter-spacing:0; flex:none; }
+    .hud .pill.win .val{ font-size:clamp(15px,4.4vw,21px); letter-spacing:0;
+      min-width:0; overflow:hidden; text-overflow:clip; }
+    .hud .spacer{ display:none; }
+    .hudBtns{ grid-area:btns; justify-self:end; flex:none; }
+    .hudTools{ grid-area:tools; justify-self:end; flex-basis:auto; }
+    .hudTools .hudBtn{ height:36px; min-height:36px; }
+  }
 
   /* ===== 手機橫向（矮螢幕）：單列緊湊面板，遊戲區留給魚 =====
      以前橫向還是直向的兩列面板，360px 高的畫面面板就吃掉近 260px，
