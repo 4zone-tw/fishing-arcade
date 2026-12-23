@@ -838,7 +838,7 @@ const LUCKY = { maxMult:400, min:2, max:10, chance:0.02 };
    深度加成最高 ×8（見 octopusDepthBoost），爆彈本身的炸魚判定不動。 */
 const ITEMS = [
   {id:'caishen', name:'財神一路發（最大獎）', desc:'全機最大獎。打到財神後財神被打爆、縮成一顆藍色電光球（扁圓盤、白藍漩渦中心），一跳一跳彈向炮台，閃光爆開財神彈出來，倒數 3、2、1 後才開始連續按發射鍵搖聚寶盆（倒數期間按發射不計入）；搖兩三下算一段、給一次分數，搖幾段決定累積多少；十秒沒按會自動結算進定格——每段後隨機判定停或繼續，運氣不好搖幾段就停、搖越久分越多，玩家猜不到還要搖幾下；累積 ×600～×6000 乘炮值，×3000 以上才會搖到快一分鐘，按越快不會開越大。主要看獎池水位與吃／吐分期，累積投入夠了比較容易觸發；吃分期很難開，但偶爾還是會開。每段倍率從財神頭頂彈出、聚寶盆綠光爆開、紅紙片飛散，財神跟著一跳一跳。', p:0.30},
-  {id:'ship',    name:'維京船（第二大獎）',   desc:'第二大獎。攻擊命中過程噴隨機寶物，頻率跟打小魚一樣看獎池、池越滿噴越多次（寶石 ×20／黃金聖杯 ×20／古雕像 ×35／皇冠 ×50，乘炮值）；船爆主要看獎池水位，池滿機率拉高但隨機決定、不是池滿必爆，固定 ×1000（乘炮值）一次給，金光一直閃、錢幣一直往八方向外噴，演出拉長，心跳停頓後一次大爆定格，不分段跳分，噴寶是額外的。', p:0.00013},
+  {id:'ship',    name:'維京船（第二大獎）',   desc:'第二大獎。攻擊命中過程噴隨機寶物，頻率跟打小魚一樣看獎池、池越滿噴越多次（寶石 ×2／×5、戒指 ×10／×12、金神像 ×15／×18、聖杯 ×20／×30、皇冠 ×50，乘炮值；以 5000 炮計分別為 10,000／25,000、50,000／60,000、75,000／90,000、100,000／150,000、250,000 分）；船爆主要看獎池水位，池滿機率拉高但隨機決定、不是池滿必爆，固定 ×1000（乘炮值）一次給，金光一直閃、錢幣一直往八方向外噴，演出拉長，心跳停頓後一次大爆定格，不分段跳分，噴寶是額外的。', p:0.00013},
   {id:'lightning',name:'連鎖閃電',desc:'一顆透明電球裡包著電鰻，體型比章魚再小一號。沒有集氣、沒有蓄電條，打中就是一般命中，觸發只看獎池，餵夠才開；放電時閃電在魚之間跳躍連鎖，隨機電 ×400 以下的魚多隻，被電的魚抖動發光，機率判定捕獲。連鎖閃電本身沒有分數，賺的是電死其他魚的分。', p:0.006},
   {id:'thunder', name:'轟天雷（彩色章魚）', desc:'膨脹變彩色流光的大章魚，整隻紅橙黃綠藍紫流動（跟普通章魚同一隻的轟天雷形態），本身不好打爆，獎池餵夠才比較容易觸發，前面輸越多、池越深越好打；打爆後全畫面爆炸判定：小魚全炸，×100／×200／×400 大魚有機會被炸死，但炸不死魔龍、金牛與維京船（牠們只閃一下）。章魚本身沒有分數，賺的是炸死其他魚的分。', p:0.0032},
   {id:'octopus', name:'章魚爆彈', desc:'章魚本身不好打死，要餵夠獎池才比較容易觸發；前面輸越多、獎池越深，章魚越好打。普通型態打爆後章魚脹紅臉在畫面隨機繞場十秒，繞場期間不能射炮彈、連發也會暫停，要手動按一下發射鍵引爆炸範圍內的魚（×15 以下小魚必炸死，中大魚看機率、獎池越軟越好炸），沒按十秒到自動爆炸；範圍內的魔龍與維京船有低機率被炸死（看獎池，獎池軟的時候才比較有機會；船沒炸爆也可能只是噴寶）。模式看打到當下狀態：彩色轟天雷形態當下打爆是全畫面判定（小魚全炸，×100／×200／×400 大魚有機會，但炸不死龍／牛／船），普通紅色當下打到就鎖定繞跑模式、不再變彩色。章魚本身沒有分數，賺的是炸死其他魚的分。', p:0.004},
@@ -1736,7 +1736,7 @@ function pickSpecies(){
   return pool[0];
 }
 function spawnFish(spec){
-  if(fishes.length>62) return null;   // 安全硬上限；實際密度由生成邏輯的畫面內上限＋PERF 降載把關
+  if(fishes.length>72) return null;   // 安全硬上限；實際密度由生成邏輯的畫面內上限＋PERF 降載把關
   spec=spec||pickSpecies();
   const m=Array.isArray(spec.mult)?spec.mult[0]:spec.mult;
   if(m>=100&&bigKindPresent(spec.id)) return null;   // 同種已在場，這隻不進場；不同種可以一起出
@@ -1762,7 +1762,7 @@ function spawnSchool(spec,opts){
   opts=opts||{};
   spec=spec||pickSchoolSpecies();
   const pattern=choice(SCHOOL_PATTERNS);
-  const n=Math.min(pattern.length, opts.n||randi(9,12));   // 小魚稍微多一點：每群 9~12 隻
+  const n=Math.min(pattern.length, opts.n||randi(10,12));   // 小魚群每群 10~12 隻（2026-12-24 Black 實測仍偏少）
   const speed=fishSpeed(spec);   // 全群同速，隊形不散
   const sizeMul=rand(0.94,1.06), waveFreq=rand(0.45,0.6), basePhase=rand(0,6.28);
   /* 整群同一個進場方向（八方向之一），隊形跟著 heading 旋轉：
@@ -1773,7 +1773,7 @@ function spawnSchool(spec,opts){
   const hx=Math.cos(ang), hy=Math.sin(ang), perpX=-hy, perpY=hx;
   const id=++schoolSeq, out=[];
   for(let i=0;i<n;i++){
-    if(fishes.length>66) break;   // 安全硬上限，同上
+    if(fishes.length>76) break;   // 安全硬上限，同上
     const back=pattern[i][0], side=pattern[i][1];
     // 最小魚細長：沿身長方向拉開間距、側向收緊，隊形不重疊不散
     const x=leaderX-hx*back*58*SCALE+perpX*side*27*SCALE;
@@ -2435,14 +2435,31 @@ function drawBullShow(t){
   ctx.restore();
 }
 
-/* 維京船：噴寶 ×25/30/50（額外），船爆固定 ×1000 */
-/* 船寶物四階：皇冠最大最稀有（×50）＞古雕像（×35）＞黃金聖杯（×20）＝寶石最常見（×20） */
+/* 維京船：噴寶（額外），船爆固定 ×1000。
+   寶物倍率由 Black 以 5000 炮實機分數換算（2026-12-24）：
+   寶石 10,000／25,000＝×2／×5；戒指 50,000／60,000＝×10／×12；
+   金神像 75,000／90,000＝×15／×18；聖杯 100,000／150,000＝×20／×30；
+   皇冠 250,000＝×50。其他炮值照倍率乘炮值。
+   階級機率：寶石 45%／戒指 25%／金神像 15%／聖杯 10%／皇冠 5%；
+   同階兩種分數各半。噴寶頻率仍看獎池，不因倍率表改變。 */
+const SHIP_TREASURES=[
+  {kind:'gem',     name:'寶石',   mults:[2,5],   weight:0.45},
+  {kind:'ring',    name:'戒指',   mults:[10,12], weight:0.25},
+  {kind:'statue',  name:'金神像', mults:[15,18], weight:0.15},
+  {kind:'chalice', name:'聖杯',   mults:[20,30], weight:0.10},
+  {kind:'crown',   name:'皇冠',   mults:[50],    weight:0.05},
+];
 function rollShipTreasure(){
-  const r=Math.random();
-  if(r<0.05) return {kind:'crown', name:'皇冠', mult:50};
-  if(r<0.18) return {kind:'statue', name:'古雕像', mult:35};
-  if(r<0.45) return {kind:'chalice', name:'黃金聖杯', mult:20};
-  return {kind:'gem', name:'寶石', mult:20};
+  let r=Math.random();
+  for(const tr of SHIP_TREASURES){
+    if(r<tr.weight){
+      const mult=tr.mults[Math.floor(Math.random()*tr.mults.length)];
+      return {kind:tr.kind, name:tr.name, mult};
+    }
+    r-=tr.weight;
+  }
+  const tr=SHIP_TREASURES[0];
+  return {kind:tr.kind, name:tr.name, mult:tr.mults[0]};
 }
 function shipTreasureMult(){ return rollShipTreasure().mult; }
 /* 噴寶頻率跟打小魚一樣看獎池（Black 2026-12-23）：照 ×12 小魚的
@@ -2459,7 +2476,7 @@ function sprayShipTreasure(f,cannon,chain){
   // 噴寶時船抖一下：像要爆的假爆緊張感，其實只是噴寶
   f.shakeUntil=state.time+0.5; state.shake=Math.max(state.shake,3);
   noiseBurst(0.16,0.05,320,0,'lowpass',0,150); tone(146.83,98,0.20,'triangle',0.055,0,0.2); coinShower(0.02,0.4,7,0.020);
-  particles.push({treasure:tr.kind,x:f.x,y:f.y-f.h*0.3,t:0,life:1.5,r:(tr.kind==='crown'?34:tr.kind==='statue'?30:tr.kind==='chalice'?26:20)*SCALE});
+  particles.push({treasure:tr.kind,x:f.x,y:f.y-f.h*0.3,t:0,life:1.5,r:(tr.kind==='crown'?34:tr.kind==='chalice'?30:tr.kind==='statue'?27:tr.kind==='ring'?23:20)*SCALE});
   // 寶物有時候連噴：噴完判定再噴一個，獎池越軟越容易連噴（最多連 6 個）
   const soft01=Math.max(0,Math.min(1,(POOL.factor-POOL.factorMin)/(POOL.factorMax-POOL.factorMin)));
   if((chain||0)<6 && Math.random()<0.18+0.45*soft01){
@@ -2467,7 +2484,7 @@ function sprayShipTreasure(f,cannon,chain){
   }
   burst(f.x,f.y+f.h*0.15,'#ffd94d',22,260);
   for(let i=0;i<8;i++) coins.push({x:f.x+rand(-30,30),y:f.y,vx:rand(-110,110),vy:rand(-260,-120),t:0,delay:i*0.03,r:rand(7,11)*SCALE});
-  texts.push({x:f.x,y:f.y+f.h*0.55,txt:tr.name+' +'+fmt(cannon*m)+' 分！',t:0,life:1.15,small:true});
+  texts.push({x:f.x,y:f.y+f.h*0.55,txt:tr.name+' ×'+m+' +'+fmt(cannon*m)+' 分！',t:0,life:1.15,small:true});
   award(cannon*m, f.x, f.y-f.h*0.45, m>=50,{cannon});
   return m;
 }
@@ -3957,6 +3974,17 @@ function drawEffects(dt){
         ctx.fillRect(-sc*0.11,sc*0.3,sc*0.22,sc*0.38);
         ctx.beginPath(); ctx.ellipse(0,sc*0.74,sc*0.48,sc*0.14,0,0,7); ctx.fill(); ctx.stroke();
         ctx.fillStyle='#ff4d6d'; ctx.beginPath(); ctx.arc(0,-sc*0.18,sc*0.15,0,7); ctx.fill();
+      } else if(p.treasure==='ring'){
+        ctx.strokeStyle='#ffd94d'; ctx.lineWidth=Math.max(3,sc*0.22);
+        ctx.beginPath(); ctx.arc(0,sc*0.22,sc*0.52,0,7); ctx.stroke();
+        ctx.strokeStyle='#a86e00'; ctx.lineWidth=1.6;
+        ctx.beginPath(); ctx.arc(0,sc*0.22,sc*0.63,0,7); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0,sc*0.22,sc*0.41,0,7); ctx.stroke();
+        ctx.fillStyle='#4de3ff'; ctx.strokeStyle='#1a7fa8'; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.moveTo(0,-sc*0.82); ctx.lineTo(sc*0.34,-sc*0.38);
+        ctx.lineTo(0,-sc*0.08); ctx.lineTo(-sc*0.34,-sc*0.38); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle='rgba(255,255,255,0.8)'; ctx.lineWidth=1.4;
+        ctx.beginPath(); ctx.moveTo(-sc*0.34,-sc*0.38); ctx.lineTo(sc*0.34,-sc*0.38); ctx.stroke();
       } else {
         ctx.fillStyle='#4de3ff'; ctx.strokeStyle='#1a7fa8'; ctx.lineWidth=2;
         ctx.beginPath(); ctx.moveTo(0,-sc*0.75); ctx.lineTo(sc*0.62,-sc*0.12); ctx.lineTo(0,sc*0.8); ctx.lineTo(-sc*0.62,-sc*0.12); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -4652,11 +4680,10 @@ function update(dt){
     }
   }
   // 魚群生成（財神演出時暫停生成，效能留給主演出）
-  // 出魚加量（Black 實測覺得少）：只數畫面內／附近的魚當上限——舊版連畫面外
-  // 還沒進場的魚群尾巴都算進去，畫面上看起來就稀。畫面內普通魚上限
-  // 手機 38／電腦 44，中型魚 9／11，生成間隔 0.45→0.32 秒、魚群間隔
-  // 3~5→2~3.4 秒。順暢優先：PERF 自動降載時上限與間隔自動收回接近舊版，
-  // 幀率撐不住就不硬塞魚；畫面外魚本來就不繪製（drawFish 跳過）。
+  // 出魚加量（Black 2026-12-24 實測小隻與中隻仍偏少）：只數畫面內／附近
+  // 的魚當上限。畫面內普通魚上限手機 46／電腦 52，中型魚 12／14；
+  // 生成間隔 0.24 秒、額外魚群間隔 1.4~2.4 秒。順暢優先：PERF 自動
+  // 降載時上限與間隔自動收回，幀率撐不住就不硬塞魚。
   if(!state.caishen) spawnTimer-=dt;
   let normalCount=0, mediumCount=0;
   for(const f of fishes){
@@ -4664,18 +4691,18 @@ function update(dt){
     if(f.x<-50||f.x>W+50||f.y<-50||f.y>H+50) continue;   // 只數畫面內／附近，進場中的不佔名額
     normalCount++; if(!f.spec.school) mediumCount++;
   }
-  const normalCap=(LOWFX?38:44)-PERF.level*6;
-  const mediumCap=(LOWFX?9:11)-PERF.level;
-  if(spawnTimer<=0){ spawnTimer=PERF.level>=2?0.45:0.32;
-    if(normalCount<normalCap&&fishes.length<62){ const spec=pickSpecies();
+  const normalCap=(LOWFX?46:52)-PERF.level*6;
+  const mediumCap=(LOWFX?12:14)-PERF.level;
+  if(spawnTimer<=0){ spawnTimer=PERF.level>=2?0.36:0.24;
+    if(normalCount<normalCap&&fishes.length<72){ const spec=pickSpecies();
       if(spec.school){ if(normalCount<normalCap-6) spawnSchool(spec); }   // 小魚只成群出現
       else if(mediumCount<mediumCap) spawnFish(spec);
       else if(normalCount<normalCap-6) spawnSchool();                    // 中型魚夠了，換小魚群進場
     }
   }
   schoolTimer-=dt;
-  if(schoolTimer<=0){ schoolTimer=PERF.level>=2?rand(3,5):rand(2,3.4);
-    if(normalCount<normalCap-5&&fishes.length<62) spawnSchool(); }
+  if(schoolTimer<=0){ schoolTimer=PERF.level>=2?rand(2.4,4):rand(1.4,2.4);
+    if(normalCount<normalCap-5&&fishes.length<72) spawnSchool(); }
   // 大魚：不同種類可以同時在場，同種最多一隻，間隔隨機拉開（specialInterval）。
   // 到時間同種還在場就排著，那隻走完離場後再等一段隨機空檔（6～30 秒）
   // 才進場，不立刻補位——立刻補會像剛走出去又轉頭回來。
@@ -5389,7 +5416,7 @@ spawnSchool(SPECIES[0],{x:W*0.30,ang:Math.PI/4,y:H*0.22});        // 開場就�
 spawnSchool(SPECIES[1],{x:W*0.74,ang:-3*Math.PI/4,y:H*0.46});
 spawnSchool(null,{x:W*0.18,ang:-Math.PI/2,y:H*0.52});        // 第三群直向上，避開炮台
 spawnSchool(null,{x:W*0.82,ang:Math.PI*0.78,y:H*0.30});     // 第四群斜向，開場畫面就滿
-for(let i=0;i<5;i++){ const mid=SPECIES.filter(sp=>!sp.school&&sp.mult<=50);
+for(let i=0;i<7;i++){ const mid=SPECIES.filter(sp=>!sp.school&&sp.mult<=50);
   const f=spawnFish(choice(mid)); if(f){ f.x=f.px=rand(W*0.1,W*0.9); f.baseY=rand(H*0.16,H*0.6); f.y=f.py=f.baseY; f.entered=true; } }
 requestAnimationFrame(loop);
 
@@ -5397,7 +5424,7 @@ requestAnimationFrame(loop);
 window.__game={ state, POOL, SPECIES, SPECIALS, ITEMS, CANNONS, CREDIT_CAP, BURST_SCORE, LUCKY, checkBurst,
   fishes:()=>fishes, nets:()=>nets, bullets:()=>bullets, dying:()=>dying, texts:()=>texts, spawnSpecial, spawnFish, deployNet, shoot, setAim, setAimAngle, rotateCannon, pressFire, releaseFire,
   captureProb, poolFullness, rerollPoolCycle, startPoolGrace, poolGraceRatio, smallFishDamp, tinyFishBoost, midFishBoost, rollLucky, caishenTriggerProb, poolGate, octopusDepthBoost, poolTarget, killFish, award, cannonVal, rollCaishenMult, caishenScale, caishenStopP, setCheatSoft, avoidCannon,
-  partitionMult, partitionCaishen, shipTreasureMult, shipSprayProb, explodeCapture, chainLightning,
+  partitionMult, partitionCaishen, SHIP_TREASURES, rollShipTreasure, shipTreasureMult, shipSprayProb, explodeCapture, chainLightning,
   isLockable, lockableList, switchLockTarget, selectLockTarget, lockableAtPoint, setLockMode, setAutoFire, LOCK_CATALOG, lockKindOf,
   get fireHeldCount(){ return fireHeld.size; },
   get lockWant(){ return state.lockWant; },
