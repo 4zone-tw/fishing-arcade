@@ -549,6 +549,16 @@
   /* 淨贏分數字加大，一眼看得到輸贏 */
   .pill.win .val{ font-size:clamp(22px,4.5vw,30px); font-weight:900; line-height:1.05; }
   .pill.win .lab{ font-size:12px; }
+  /* 數字不細小：加粗＋描邊陰影，質感跟機台金字一致 */
+  .pill .val,.balanceBox .val,.cannonDisc span{
+    font-family:"Arial Black","Microsoft JhengHei",system-ui,sans-serif;
+    font-weight:900; letter-spacing:.5px;
+    -webkit-text-stroke:1px rgba(60,30,0,.55);
+    paint-order:stroke fill;
+    text-shadow:0 2px 0 rgba(70,40,0,.85),0 0 12px rgba(255,190,0,.65),0 3px 6px rgba(0,0,0,.55); }
+  .pill.win .val{ text-shadow:0 2px 0 rgba(0,60,25,.9),0 0 14px rgba(60,255,140,.7),0 3px 6px rgba(0,0,0,.55); }
+  .pill.win.neg .val{ text-shadow:0 2px 0 rgba(80,15,0,.9),0 0 14px rgba(255,90,60,.7),0 3px 6px rgba(0,0,0,.55); }
+  .balanceBox .val{ font-size:clamp(24px,5vw,32px); }
   @media (max-width:899px){
     .hudTools{ flex-basis:100%; justify-content:flex-end; }
   }
