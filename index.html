@@ -4758,7 +4758,11 @@ function update(dt){
     // 任一顆碰到就算命中，但整發只開一組網（判定照一發）。
     // 熱路徑不建 closure／陣列、每隻魚的橢圓只算一次（原本四顆各算一次）。
     let hitX=0, hitY=0, hasHit=false;
-    const lockT=(b.lockTarget&&!b.lockTarget.dead&&!b.lockTarget.gone)?b.lockTarget:null;
+    // 鎖定目標死了／游出畫面（看不到任何部分）就解除這發的綁定，
+    // 在飛子彈恢復一般碰撞判定，不會只判定一隻打不到的魚到消失。
+    if(b.lockTarget&&(b.lockTarget.dead||b.lockTarget.gone
+      ||!fishes.includes(b.lockTarget)||!lockFullyEntered(b.lockTarget))) b.lockTarget=null;
+    const lockT=b.lockTarget||null;
     const segDx=b.x-px, segDy=b.y-py, midX=(px+b.x)/2, midY=(py+b.y)/2;
     const tryFish=f=>{
       const e=hitEllipse(f), ea=e.a+b.r*0.7, eb=e.b+b.r*0.7;
